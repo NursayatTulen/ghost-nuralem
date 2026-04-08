@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NURALEM - Secure Architecture</title>
+  
+  <link rel="icon" href="nuralem.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="nuralem.ico" type="image/x-icon">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #050505;
+      --card: rgba(20, 20, 20, 0.6);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #5e6ad2;
+      --accent-glow: rgba(94, 106, 210, 0.4);
+      --text-main: #f0f0f0;
+      --text-muted: #888888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .mesh-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: -1;
+      background: 
+        radial-gradient(circle at 15% 50%, rgba(94, 106, 210, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(47, 129, 247, 0.1), transparent 40%);
+      filter: blur(60px);
+      animation: breathe 10s ease-in-out infinite alternate;
+    }
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto auto auto;
+      gap: 20px;
+      max-width: 1400px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 40px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s;
+    }
+    .card:hover {  border-color: rgba(255, 255, 255, 0.15); }
+
+    /* --- HERO CONTENT (LEFT) --- */
+    .hero-card {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 60px;
+      padding: 60px;
+      background: linear-gradient(145deg, rgba(30,30,30,0.8) 0%, rgba(10,10,10,0.9) 100%);
+    }
+    .hero-text-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .tagline {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: #9bacff;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+    
+    .hero-title {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #ffffff, #a0a0a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--text-main);
+      color: #000;
+      padding: 16px 32px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      align-self: flex-start;
+      margin-top: 30px;
+    }
+    .hero-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+
+    /* --- HERO NETWORK ANIMATION (RIGHT) --- */
+    .hero-network-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .network-container {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      position: relative;
+      margin-top: 20px;
+    }
+    .connection-line {
+      position: absolute;
+      top: 32px; left: 60px; right: 60px;
+      height: 2px;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.15);
+      z-index: 0;
+    }
+    
+    .packet {
+      position: absolute;
+      top: -24px; left: 0;
+      z-index: 10;
+      animation: ghostRouting 8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .packet i { 
+      color: #fff; 
+      filter: drop-shadow(0 0 10px #fff); 
+      transition: all 0.3s; 
+    }
+    
+    @keyframes ghostRouting {
+      0% { left: 0%; opacity: 0; filter: drop-shadow(0 0 0 transparent); }
+      10% { left: 0%; opacity: 1; filter: drop-shadow(0 0 10px #fff); }
+      20% { left: 10%; color: var(--accent); filter: drop-shadow(0 0 20px var(--accent)); } /* Encrypting */
+      45% { left: 50%; transform: translateX(-50%); color: var(--accent); } /* Server wait */
+      55% { left: 50%; transform: translateX(-50%); color: #fff; filter: drop-shadow(0 0 30px #fff); } /* Pinging */
+      80% { left: 100%; transform: translateX(-100%); color: var(--accent); filter: drop-shadow(0 0 20px var(--accent)); opacity: 1; } /* Moving */
+      85% { left: 100%; transform: translateX(-100%); color: #4ade80; filter: drop-shadow(0 0 20px #4ade80); } /* Decrypted */
+      95% { left: 100%; transform: translateX(-100%); opacity: 0; }
+      100% { left: 100%; transform: translateX(-100%); opacity: 0; }
+    }
+
+    .node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .node i { transition: all 0.3s; color: var(--text-muted); }
+    .node.sender i { animation: lockPulse 8s infinite; }
+    .node.server i { animation: cloudPulse 8s infinite; }
+    .node.receiver i { animation: unlockPulse 8s infinite; }
+    
+    @keyframes lockPulse {
+      0%, 15% { transform: scale(1); color: var(--text-muted); }
+      20%, 35% { transform: scale(1.2); color: var(--accent); }
+      40%, 100% { transform: scale(1); color: var(--text-muted); }
+    }
+    @keyframes cloudPulse {
+      0%, 40% { transform: scale(1); color: var(--text-muted); }
+      45%, 60% { transform: scale(1.2); color: #fff; drop-shadow: 0 0 20px #fff; }
+      65%, 100% { transform: scale(1); color: var(--text-muted); }
+    }
+    @keyframes unlockPulse {
+      0%, 80% { transform: scale(1); color: var(--text-muted); }
+      85%, 95% { transform: scale(1.2); color: #4ade80; drop-shadow: 0 0 20px #4ade80; }
+      100% { transform: scale(1); color: var(--text-muted); }
+    }
+    
+    .status-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      margin-top: 15px;
+      padding: 6px 14px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+      white-space: nowrap;
+    }
+
+    /* --- SECONDARY CARDS --- */
+    .ghost-card {
+      grid-column: span 2;
+      background: linear-gradient(180deg, rgba(20,20,20,0.8) 0%, rgba(94, 106, 210, 0.05) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .pin-card {
+      grid-column: span 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .author-card {
+      grid-column: span 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url('nuralemlogo.png') center/50% no-repeat rgba(20,20,20,0.8);
+      background-blend-mode: overlay;
+    }
+    
+    /* Enigma / Security Matrix */
+    .enigma-card {
+      grid-column: span 4;
+      background: linear-gradient(90deg, rgba(15,15,15,0.95), rgba(20,20,30,0.9));
+      border-color: rgba(94, 106, 210, 0.3);
+      display: flex;
+      align-items: center;
+      padding: 30px 40px;
+      overflow: hidden;
+    }
+    .radar {
+      width: 60px; height: 60px;
+      border: 1px dashed rgba(94, 106, 210, 0.4);
+      border-radius: 50%;
+      position: relative;
+      animation: spin 4s linear infinite;
+      box-shadow: 0 0 20px rgba(94, 106, 210, 0.1);
+      flex-shrink: 0;
+    }
+    .radar::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 50%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      transform-origin: left center;
+    }
+    .cipher-stream {
+      font-family: 'JetBrains Mono', monospace;
+      color: rgba(94, 106, 210, 0.8);
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      flex-grow: 1;
+      margin: 0 40px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .cipher-text {
+      display: inline-block;
+      animation: scrollCipher 15s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes scrollCipher {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .guide-card {
+      grid-column: span 4;
+    }
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .step-box {
+      background: rgba(0,0,0,0.3);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .step-number {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .icon-wrapper {
+      width: 60px; height: 60px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      display: flex; justify-content: center; align-items: center;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+    h3 { font-size: 1.6rem; font-weight: 600; margin-bottom: 15px; }
+    p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
+
+    .code-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #5e6ad2;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+      border: 1px solid rgba(94, 106, 210, 0.3);
+      letter-spacing: 2px;
+    }
+    .author-name {
+      font-size: 1.4rem; font-weight: 800; margin-top: auto;
+      background: var(--card); padding: 10px 20px; border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-card { flex-direction: column; }
+      .hero-network-section { margin-top: 40px; width: 100%; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .ghost-card, .pin-card, .author-card { grid-column: span 2; }
+      .steps-container { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .card { grid-column: span 1 !important; padding: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mesh-bg"></div>
+
+  <div class="bento-grid">
+    
+    <!-- MAIN HERO (SPLIT LAYOUT) -->
+    <div class="card hero-card">
+      <div class="hero-text-section">
+        <div class="tagline">v4.0 BUILD</div>
+        <h1 class="hero-title">A Secure Workspace Architecture.</h1>
+        <p style="font-size: 1.15rem; max-width: 450px;">
+          NURALEM transcends traditional text editors by fusing military-grade AES encryption, independent multimedia integration, and zero-trace file sharing.
+        </p>
+        <a href="Nuralem_Setup_v4.zip" download class="hero-btn">
+          <i data-lucide="download"></i> Download Secure ZIP
+        </a>
+        <p style="margin-top: 15px; font-size: 0.9rem;">~25MB Archive • Native Offline App</p>
+      </div>
+
+      <div class="hero-network-section">
+        <h3 style="margin-bottom: 5px; font-size: 1.8rem; background: linear-gradient(to right, #cfd9df, #e2ebf0); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Ghost Drop Protocol</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 20px;">Live encryption architecture visualization</p>
+        
+        <div class="network-container">
+          <div class="connection-line">
+             <div class="packet">
+               <i data-lucide="ghost" size="48"></i>
+             </div>
+          </div>
+          
+          <div class="node sender">
+            <i data-lucide="laptop" size="64"></i>
+            <span class="status-text">1. AES ENCRYPT</span>
+          </div>
+          
+          <div class="node server">
+            <i data-lucide="cloud" size="72"></i>
+            <span class="status-text" style="color: #4ade80;">2. w7n3qs</span>
+          </div>
+          
+          <div class="node receiver">
+            <i data-lucide="monitor" size="64"></i>
+            <span class="status-text">3. DECRYPT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GHOST DROP INFO -->
+    <div class="card ghost-card">
+      <div class="icon-wrapper">
+        <i data-lucide="send" size="32"></i>
+      </div>
+      <h3>Anonymous Relay</h3>
+      <p>Bypass conventional email and messengers. Share encrypted files via dynamic cloud-drops. Once the recipient downloads using your 6-digit sync code, it's decrypted locally.</p>
+    </div>
+
+    <!-- PIN CODE -->
+    <div class="card pin-card">
+      <div class="icon-wrapper" style="width:50px; height:50px; margin-bottom:10px;">
+        <i data-lucide="key" size="24"></i>
+      </div>
+      <h3>System Access</h3>
+      <p style="font-size: 0.95rem;">Master authentication protocol</p>
+      <div class="code-display">nuralem2026</div>
+    </div>
+
+    <!-- AUTHOR -->
+    <div class="card author-card">
+      <div style="color: var(--text-muted); font-weight: 600; letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Engineered By</div>
+      <div class="author-name">Tulen Nursayat</div>
+    </div>
+
+    <!-- ENIGMA MATRIX -->
+    <div class="card enigma-card">
+      <div class="radar"></div>
+      <div class="cipher-stream">
+        <div class="cipher-text">0x9F [AES-256] 0x4B 0x82 0x1A ENCRYPTING PAYLOAD >> SECURE LINK ESTABLISHED >> ZERO-TRACE MODE ACTIVE >> 0xFF 0x00 0xA1</div>
+      </div>
+      <div style="min-width: 120px; text-align: right;">
+        <div style="color: var(--text-muted); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 5px;">CONNECTION</div>
+        <div style="color: #4ade80; font-family: 'JetBrains Mono', monospace; font-weight: bold; font-size: 1.1rem; text-shadow: 0 0 10px rgba(74,222,128,0.5); letter-spacing: 1px;">ANONYMOUS</div>
+      </div>
+    </div>
+
+    <!-- GUIDE -->
+    <div class="card guide-card">
+      <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+        <i data-lucide="terminal" style="color: var(--accent);"></i>
+        <h3>Protocol Documentation</h3>
+      </div>
+      <div class="steps-container">
+        
+        <div class="step-box">
+          <span class="step-number">01_ INITIALIZE</span>
+          <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Setup & Boot</h4>
+          <p>Download the ZIP archive and extract it. Run the <b>Setup executable</b> to install. After installing, launch NURALEM. You will be greeted by a terminal environment. Bypass the firewall by inputting the master password: <b>nuralem2026</b>.</p>
+        </div>
+
+        <div class="step-box">
+          <span class="step-number">02_ CONSTRUCT</span>
+          <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Data Compilation</h4>
+          <p>The workspace acts independently. Embed `.mp4` files, drag-and-drop imagery, and ink over your documents using the Canvas UI. All data is sealed directly into <b>one single `.nrlm` output file</b> when you hit save.</p>
+        </div>
+
+        <div class="step-box">
+          <span class="step-number">03_ TRANSMIT</span>
+          <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Ghost Protocol</h4>
+          <p>Need to share classified data? Press "Ghost Send". Construct a temporary password. The server assigns an anonymous string (e.g. `w7n3qs`). The receiver enters the string inside their "Ghost Receive" terminal to intercept the package.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
