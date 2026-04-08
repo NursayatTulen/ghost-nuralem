@@ -1,8 +1,0 @@
-*.exe
-*.zip
-*.spec
-dist/
-build/
-installer/
-__pycache__/
-*.nrlm
