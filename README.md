@@ -1,18 +1,16 @@
 # NURALEM OS - Ghost Drop Architecture 👻
 
-> **⚠️ Official Website & Download:** 
+> **Official Website & Download:** 
 > 👉 **[https://nuralemsecret-universal.netlify.app/](https://nuralemsecret-universal.netlify.app/)** 
 
-**NURALEM OS** is an independent, corporate-grade secure workspace and multimedia text editor integrated with military-grade AES encryption and a zero-trace "Ghost Drop" sharing protocol.
+## How to Use
+1. **Installation:** Download the **Secure ZIP** from the official website, extract it, and run the Setup executable to install NURALEM on your Windows system.
+2. **Access:** Launch the application. To bypass the initial system firewall, enter the Master PIN: `nuralem2026`.
+3. **Drafting:** Create your documents, embed media, and hit Save. You will be prompted to set a unique password for each specific file.
+4. **Ghost Drop:** To share or receive files anonymously, use the "Ghost Drop" terminal within the app. Share the 6-digit sync code with your recipient.
 
-## Core Features
-* **Ghost Protocol (Anonymous Relay):** Bypass conventional messengers. Files are encrypted locally and routed via a temporary anonymous cloud server. The receiver decodes the payload strictly using a generated 6-digit sync key (e.g. `w7n3qs`).
-* **AES-256 Encryption Elements:** All documents are compiled into a single classified `.nrlm` file package sealed with complex cryptography.
-* **Multimedia Encapsulation:** Work dynamically. Embed `.mp4` video files, drag-and-drop imagery, and ink directly onto your documents using a Canvas mode.
-* **Master PIN:** System startup requires the master authentication password: `nuralem2026`.
+## Security Protocol
+The system uses a unified **Master PIN** (`nuralem2026`) as a mandatory entry layer. This acts as a primary firewall to ensure that the NURALEM environment remains private and protected from unauthorized local access before you even open your individual encrypted documents.
 
-## Architecture & Engineering
-Engineered from scratch by **Tulen Nursayat**.
-
-## Installation
-To install the standalone app as a native Windows program, visit our [official website](https://nuralemsecret-universal.netlify.app/), download the **Secure ZIP**, extract it, and run the Official Setup Executable. 
+---
+**Engineered by Tulen Nursayat**
